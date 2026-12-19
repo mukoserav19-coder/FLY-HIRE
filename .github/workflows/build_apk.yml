@@ -28,7 +28,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake
           pip install --upgrade pip
-          pip install buildozer cython==0.29.36 virtualenv
+          pip install buildozer cython==3.0.12 virtualenv
           python -c "import buildozer.targets.android as a, pathlib; p = pathlib.Path(a.__file__); t = p.read_text(); p.write_text(t.replace('sorted(available_v_build_tools)', '[v for v in sorted(available_v_build_tools) if \"rc\" not in str(v)]'))"
 
       - name: Write clean buildozer.spec
@@ -41,7 +41,7 @@ jobs:
           source.dir = .
           source.include_exts = py,png,jpg,kv,atlas
           version = 1.0
-          requirements = python3,kivy==2.3.0,pillow
+          requirements = python3==3.11.9,hostpython3==3.11.9,kivy==2.3.1,pillow
           orientation = portrait
           fullscreen = 0
           android.archs = arm64-v8a
