@@ -30,7 +30,13 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36 virtualenv
 
-      - name: Write clean buildozer.spec & patch RC build-tools bug
+      - name: Pre-install Android SDK Build-Tools 33.0.2 & Platform 33
+        run: |
+          mkdir -p ~/.buildozer/android/platform
+          cp -r $ANDROID_SDK_ROOT ~/.buildozer/android/platform/android-sdk
+          yes | ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;33.0.2" "platforms;android-33" "platform-tools"
+
+      - name: Write clean buildozer.spec
         run: |
           cat << 'EOF' > buildozer.spec
           [app]
@@ -48,15 +54,12 @@ jobs:
           android.api = 33
           android.minapi = 21
           android.ndk = 25b
-          android.build_tools_version = 33.0.2
           android.accept_sdk_license = True
 
           [buildozer]
           log_level = 2
           warn_on_root = 1
           EOF
-
-          python -c "import buildozer.targets.android as a, pathlib; p = pathlib.Path(a.__file__); t = p.read_text(); p.write_text(t.replace('build-tools;', 'build-tools;33.0.2 #'))"
 
       - name: Build Android Debug APK
         run: |
@@ -67,6 +70,7 @@ jobs:
         with:
           name: fly-hire-apk
           path: bin/*.apk
+
 
 
 
