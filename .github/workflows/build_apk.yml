@@ -10,15 +10,15 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -30,7 +30,7 @@ jobs:
           pip install --upgrade pip
           pip install "git+https://github.com" cython==0.29.36 virtualenv
 
-      - name: Pin stable SDK/NDK in buildozer.spec & pre-install build-tools
+      - name: Pin stable SDK/NDK in buildozer.spec
         run: |
           sed -i '/android.api/d; /android.minapi/d; /android.ndk/d; /android.build_tools_version/d; /android.accept_sdk_license/d' buildozer.spec
           sed -i '/\[app\]/a android.api = 33\nandroid.minapi = 21\nandroid.ndk = 25b\nandroid.build_tools_version = 33.0.2\nandroid.accept_sdk_license = True' buildozer.spec
@@ -40,9 +40,10 @@ jobs:
           yes | buildozer -v android debug
 
       - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: fly-hire-apk
           path: bin/*.apk
+
 
 
