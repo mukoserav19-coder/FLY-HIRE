@@ -31,7 +31,7 @@ jobs:
           pip install buildozer cython==0.29.36 virtualenv
           python -c "import buildozer.targets.android as a, pathlib; p = pathlib.Path(a.__file__); t = p.read_text(); p.write_text(t.replace('sorted(available_v_build_tools)', '[v for v in sorted(available_v_build_tools) if \"rc\" not in str(v)]'))"
 
-      - name: Write clean buildozer.spec
+      - name: Write clean buildozer.spec (pinned to stable p4a Python 3.11 release)
         run: |
           cat << 'EOF' > buildozer.spec
           [app]
@@ -50,6 +50,7 @@ jobs:
           android.minapi = 21
           android.ndk = 25b
           android.accept_sdk_license = True
+          p4a.branch = release-2024.01.21
 
           [buildozer]
           log_level = 2
@@ -65,6 +66,7 @@ jobs:
         with:
           name: fly-hire-apk
           path: bin/*.apk
+
 
 
 
